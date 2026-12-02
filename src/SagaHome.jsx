@@ -51,15 +51,24 @@ const MEDIA = {
 const driveImage = (id, width = 1600) =>
   `https://lh3.googleusercontent.com/d/${id}=w${width}`;
 
+const MENU_PREVIEW_IMAGES = [
+  "1MqyldwbLo3_Ce7INU5upE2tFNZv6x_E9",
+  "1hwalpDM39hmZcBqUjkD6Xk6JePZ1OLFW",
+  "1eii4SGbnoTbJ07B3YKeKCx0St4krL24C",
+  "1tbUNmvSRnHMHY_pCBR7wuSr3usgVAOCt",
+  "1gwi-s72My1LakAZB7h-qyX9U9KihuZuP",
+  "1XWr1dnXvUBnlHQzhLNTu9M20qpjD5h0Q",
+].map((id) => driveImage(id, 900));
+
 const galleryImages = [
-  driveImage("14V3pYDkKZ0ouWDh6FewHQRkze3eXsOEd", 1600),
-  driveImage("1ub7gicbO2xiRzmY36kG4lpF_CIwIvtWf", 1600),
-  driveImage("1q9ZV4HWXLSMv6zB_fefd9Q6KQg0wg1Y8", 1600),
-  driveImage("1rKm7frGRBakx9e9FYPdb9A68ds4-JUxM", 1600),
-  driveImage("1dT5IILIi8RrdIyhv7cPiPtG_cPVQiRSF", 1600),
-  driveImage("1QQmQOVxJO4QQlSBJh1JAsTebO115xols", 1600),
-  driveImage("13pZxWrFf7aL7HFZd8TQuDtOdLlhKfLRg", 1600),
-  driveImage("1AuyW7b0SNyXc63v3Srn6Z0ZKpD4rYwq0", 1600),
+  MENU_PREVIEW_IMAGES[0],
+  MENU_PREVIEW_IMAGES[1],
+  MENU_PREVIEW_IMAGES[2],
+  MENU_PREVIEW_IMAGES[3],
+  MENU_PREVIEW_IMAGES[4],
+  MENU_PREVIEW_IMAGES[5],
+  MENU_PREVIEW_IMAGES[0],
+  MENU_PREVIEW_IMAGES[2],
 ];
 
 const gallerySlides = Array.from({ length: Math.ceil(galleryImages.length / 2) }, (_, index) =>
@@ -67,20 +76,20 @@ const gallerySlides = Array.from({ length: Math.ceil(galleryImages.length / 2) }
 );
 
 const HOME_STAY_IMAGES = [
-  driveImage("1DuMUP3-VJJP0MunUxB98gFF2YN-LyNKe", 1600),
-  driveImage("1GzhB3tFOcU3AyTVne_n1SuhbQFL82N0L", 1600),
-  driveImage("1Sv9e7lF5eOdf0EqvWrtzKKatDYtMkfIP", 1600),
+  MENU_PREVIEW_IMAGES[2],
+  MENU_PREVIEW_IMAGES[0],
+  MENU_PREVIEW_IMAGES[4],
 ];
 
 const SAFARI_EXPERIENCE_IMAGES = [
-  driveImage("1oCVIMnCv02YL3EPbeshsh9QIm4lvhMiG", 1200),
-  driveImage("1nsrrJy36rxVlrJn1fkxJ0XgjBw61vhYi", 1200),
-  driveImage("1c5YqTwJY-sXCh8hmqoEzx2yZhAvWdTYP", 1200),
-  driveImage("1mJm0zKJBMlapm_nvukI8ZlI-6lqmgOR2", 1200),
-  driveImage("14EjtQjckMUmripH0RdzhKf17H8Am0NoW", 1200),
-  driveImage("1Gt2hZWwmjHBH8-EeR3PjuwE5HWcgbac8", 1200),
-  driveImage("1u1baHcfVZcxNCzkqwU0GI_j3w-2Plu1N", 1200),
-  driveImage("19twJpfBvqUtn_Pe7UyO53UyMvT-YiqfH", 1200),
+  MENU_PREVIEW_IMAGES[5],
+  MENU_PREVIEW_IMAGES[1],
+  MENU_PREVIEW_IMAGES[3],
+  MENU_PREVIEW_IMAGES[0],
+  MENU_PREVIEW_IMAGES[4],
+  MENU_PREVIEW_IMAGES[2],
+  MENU_PREVIEW_IMAGES[5],
+  MENU_PREVIEW_IMAGES[1],
   publicAsset("/assets/safari-experiences/DSC09850.webp"),
   publicAsset("/assets/safari-experiences/IMG_1491.webp"),
 ];
@@ -104,27 +113,27 @@ const EXPERIENCE_POSTERS = EXPERIENCE_VIDEO_ASSETS.map((video) =>
 const experiences = [
   {
     title: "Wilderness Drives",
-    image: MEDIA.leopard,
+    image: MENU_PREVIEW_IMAGES[5],
     text: "Explore Rajasthan’s granite hills and grasslands in search of its resident wildlife, guided through an immersive journey into the landscape.",
   },
   {
     title: "Temple Trail",
-    image: MEDIA.float4,
+    image: MENU_PREVIEW_IMAGES[0],
     text: "Discover ancient shrines and temples woven into Rajasthan’s granite hills where spirituality, landscape and local tradition continue to meet.",
   },
   {
     title: "Horse Riding",
-    image: MEDIA.float5,
+    image: MENU_PREVIEW_IMAGES[1],
     text: "Ride through open trails, rocky outcrops and the raw wilderness of Rajasthan from an entirely different perspective.",
   },
   {
     title: "Village Wander",
-    image: MEDIA.float2,
+    image: MENU_PREVIEW_IMAGES[4],
     text: "Meet the communities of Rajasthan and discover everyday life, traditions and stories shaped by generations of belonging.",
   },
   {
     title: "Walks & Hikes",
-    image: MEDIA.float3,
+    image: MENU_PREVIEW_IMAGES[3],
     text: "Move slowly through granite formations and open terrain on guided walks that reveal the quieter details of Rajasthan.",
   },
 ];
@@ -150,10 +159,14 @@ export default function SagaHome() {
   const navigate = useNavigate();
   const root = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPreview, setMenuPreview] = useState(null);
 
   /* Lock the page completely while fullscreen menu is open */
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      setMenuPreview(null);
+      return;
+    }
 
     const scrollY = window.scrollY;
 
@@ -1872,7 +1885,7 @@ export default function SagaHome() {
         </button>
       </header>
       {/* MENU */}
-      <aside className={`menu-panel ${menuOpen ? "is-open" : ""}`}>
+      <aside className={`menu-panel ${menuOpen ? "is-open" : ""}${menuPreview !== null ? " has-preview" : ""}`}>
         <div className="menu-panel-head">
           <button className="close-menu" onClick={() => setMenuOpen(false)}>
             <span>×</span>
@@ -1883,36 +1896,172 @@ export default function SagaHome() {
         </div>
 
         <nav className="overlay-navigation">
-          <button onClick={() => goTo("story")}>
-            <small>01</small>The Story
+          <button
+            onMouseEnter={() => setMenuPreview(0)}
+            onMouseLeave={() => setMenuPreview(null)}
+            onFocus={() => setMenuPreview(0)}
+            onBlur={() => setMenuPreview(null)}
+            onClick={() => goTo("story")}
+          >
+            <small>
+              01
+              {menuPreview === 0 && (
+                <img
+                  className="menu-option-preview"
+                  src={MENU_PREVIEW_IMAGES[0]}
+                  alt=""
+                  decoding="async"
+                />
+              )}
+            </small>
+            The Story
           </button>
 
-          <button onClick={() => goTo("experiences")}>
-            <small>02</small>Curated Experiences
+          <button
+            onMouseEnter={() => setMenuPreview(1)}
+            onMouseLeave={() => setMenuPreview(null)}
+            onFocus={() => setMenuPreview(1)}
+            onBlur={() => setMenuPreview(null)}
+            onClick={() => goTo("experiences")}
+          >
+            <small>
+              02
+              {menuPreview === 1 && (
+                <img
+                  className="menu-option-preview"
+                  src={MENU_PREVIEW_IMAGES[1]}
+                  alt=""
+                  decoding="async"
+                />
+              )}
+            </small>
+            Curated Experiences
           </button>
 
-          <button onClick={() => goTo("stay")}>
-            <small>03</small>Stay at SAGA
+          <button
+            onMouseEnter={() => setMenuPreview(2)}
+            onMouseLeave={() => setMenuPreview(null)}
+            onFocus={() => setMenuPreview(2)}
+            onBlur={() => setMenuPreview(null)}
+            onClick={() => goTo("stay")}
+          >
+            <small>
+              03
+              {menuPreview === 2 && (
+                <img
+                  className="menu-option-preview"
+                  src={MENU_PREVIEW_IMAGES[2]}
+                  alt=""
+                  decoding="async"
+                />
+              )}
+            </small>
+            Stay at SAGA
           </button>
 
-          <button onClick={() => goTo("gallery")}>
-            <small>04</small>Gallery
+          <button
+            onMouseEnter={() => setMenuPreview(3)}
+            onMouseLeave={() => setMenuPreview(null)}
+            onFocus={() => setMenuPreview(3)}
+            onBlur={() => setMenuPreview(null)}
+            onClick={() => goTo("gallery")}
+          >
+            <small>
+              04
+              {menuPreview === 3 && (
+                <img
+                  className="menu-option-preview"
+                  src={MENU_PREVIEW_IMAGES[3]}
+                  alt=""
+                  decoding="async"
+                />
+              )}
+            </small>
+            Gallery
           </button>
 
-          <button onClick={() => goTo("local-welcome")}>
-            <small>05</small>The Local Welcome
+          <button
+            onMouseEnter={() => setMenuPreview(4)}
+            onMouseLeave={() => setMenuPreview(null)}
+            onFocus={() => setMenuPreview(4)}
+            onBlur={() => setMenuPreview(null)}
+            onClick={() => goTo("local-welcome")}
+          >
+            <small>
+              05
+              {menuPreview === 4 && (
+                <img
+                  className="menu-option-preview"
+                  src={MENU_PREVIEW_IMAGES[4]}
+                  alt=""
+                  decoding="async"
+                />
+              )}
+            </small>
+            The Local Welcome
           </button>
 
-          <button onClick={() => goTo("experience")}>
-            <small>06</small>Safari Experience
+          <button
+            onMouseEnter={() => setMenuPreview(5)}
+            onMouseLeave={() => setMenuPreview(null)}
+            onFocus={() => setMenuPreview(5)}
+            onBlur={() => setMenuPreview(null)}
+            onClick={() => goTo("experience")}
+          >
+            <small>
+              06
+              {menuPreview === 5 && (
+                <img
+                  className="menu-option-preview"
+                  src={MENU_PREVIEW_IMAGES[5]}
+                  alt=""
+                  decoding="async"
+                />
+              )}
+            </small>
+            Safari Experience
           </button>
 
-          <button onClick={() => goTo("quote")}>
-            <small>07</small>Our Philosophy
+          <button
+            onMouseEnter={() => setMenuPreview(6)}
+            onMouseLeave={() => setMenuPreview(null)}
+            onFocus={() => setMenuPreview(6)}
+            onBlur={() => setMenuPreview(null)}
+            onClick={() => goTo("quote")}
+          >
+            <small>
+              07
+              {menuPreview === 6 && (
+                <img
+                  className="menu-option-preview"
+                  src={MENU_PREVIEW_IMAGES[3]}
+                  alt=""
+                  decoding="async"
+                />
+              )}
+            </small>
+            Our Philosophy
           </button>
 
-          <button onClick={() => goTo("blog")}>
-            <small>08</small>Blog
+          <button
+            onMouseEnter={() => setMenuPreview(7)}
+            onMouseLeave={() => setMenuPreview(null)}
+            onFocus={() => setMenuPreview(7)}
+            onBlur={() => setMenuPreview(null)}
+            onClick={() => goTo("blog")}
+          >
+            <small>
+              08
+              {menuPreview === 7 && (
+                <img
+                  className="menu-option-preview"
+                  src={MENU_PREVIEW_IMAGES[4]}
+                  alt=""
+                  decoding="async"
+                />
+              )}
+            </small>
+            Blog
           </button>
         </nav>
 

@@ -678,8 +678,9 @@ img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.035);
+  object-fit: contain !important;
+  background: #252b20;
+  transform: none;
 }
 
 .rajasthan-orbit-number {
@@ -1889,14 +1890,14 @@ img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition:
     transform .8s cubic-bezier(.2,.7,.2,1),
     filter .6s ease;
 }
 
 .home-room-card:hover .home-room-image {
-  transform: scale(1.035);
+  transform: none;
 }
 
 .home-room-view {
@@ -2580,7 +2581,7 @@ img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain !important;
 }
 
 .rajasthan-orbit-photo::before {
@@ -4844,11 +4845,11 @@ body.saga-past-orbit .site-nav .nav-book {
 
 /* Luxury hover */
 
-.overlay-navigation button:hover {
+.menu-panel .overlay-navigation button:hover,
+.menu-panel .overlay-navigation button:focus-visible {
   color: #c89b48 !important;
-
-  transform:
-    translateX(12px) !important;
+  transform: translateX(12px) scale(1.12) !important;
+  transform-origin: left center;
 }
 
 
@@ -5405,7 +5406,7 @@ body.saga-past-orbit .site-nav .nav-book {
   width: 100%;
   height: 100%;
 
-  object-fit: cover;
+  object-fit: contain;
 
   pointer-events: none;
 }
@@ -5972,7 +5973,7 @@ body.saga-past-orbit .site-nav .nav-book {
 .rajasthan-orbit-photo img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
   display: block !important;
   backface-visibility: hidden !important;
 }
@@ -6181,7 +6182,7 @@ body.saga-past-orbit .site-nav .nav-book {
   width: 100% !important;
   height: 100% !important;
 
-  object-fit: cover !important;
+  object-fit: contain !important;
 
   display: block !important;
 
@@ -7314,6 +7315,7 @@ body.saga-past-orbit .site-nav .nav-book {
 }
 
 .saga-gallery-frame img {
+  object-fit: contain;
   filter:
     saturate(.93)
     contrast(1.02)
@@ -7844,8 +7846,8 @@ body.saga-past-orbit .site-nav .nav-book {
 
 .expandable-journal-card {
   position: relative;
-  flex: 0 0 218px;
-  height: 348px;
+  flex: 0 0 240px;
+  height: 380px;
   overflow: hidden;
   border: 1px solid rgba(197, 170, 112, .38);
   background: #f4efe6;
@@ -7854,7 +7856,7 @@ body.saga-past-orbit .site-nav .nav-book {
 }
 
 .expandable-journal-card.is-selected {
-  flex-basis: min(560px, calc(100vw - 100px));
+  flex-basis: min(620px, calc(100vw - 100px));
   border-color: rgba(197, 170, 112, .88);
 }
 
@@ -7862,7 +7864,7 @@ body.saga-past-orbit .site-nav .nav-book {
   position: absolute;
   inset: 0 auto 0 0;
   display: flex;
-  width: 218px;
+  width: 240px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
@@ -7886,13 +7888,14 @@ body.saga-past-orbit .site-nav .nav-book {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #252b20;
   transition: transform .75s cubic-bezier(.2,.7,.2,1);
 }
 
 .expandable-journal-card:hover .expandable-journal-face img,
 .expandable-journal-card.is-selected .expandable-journal-face img {
-  transform: scale(1.045);
+  transform: none;
 }
 
 .expandable-journal-number,
@@ -7937,7 +7940,7 @@ body.saga-past-orbit .site-nav .nav-book {
 
 .expandable-journal-copy {
   position: absolute;
-  inset: 0 0 0 218px;
+  inset: 0 0 0 240px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -8039,8 +8042,8 @@ body.saga-past-orbit .site-nav .nav-book {
   }
 
   .expandable-journal-card {
-    flex-basis: 158px;
-    height: 315px;
+    flex-basis: 175px;
+    height: 340px;
   }
 
   .expandable-journal-card.is-selected {
@@ -8048,12 +8051,12 @@ body.saga-past-orbit .site-nav .nav-book {
   }
 
   .expandable-journal-face {
-    width: 158px;
+    width: 175px;
     padding: 16px;
   }
 
   .expandable-journal-copy {
-    left: 158px;
+    left: 175px;
     padding: 19px 15px;
   }
 
@@ -8074,7 +8077,8 @@ body.saga-past-orbit .site-nav .nav-book {
 
 @media (max-width: 390px) {
   .expandable-journal-card {
-    flex-basis: 138px;
+    flex-basis: 150px;
+    height: 330px;
   }
 
   .expandable-journal-card.is-selected {
@@ -8082,11 +8086,11 @@ body.saga-past-orbit .site-nav .nav-book {
   }
 
   .expandable-journal-face {
-    width: 138px;
+    width: 150px;
   }
 
   .expandable-journal-copy {
-    left: 138px;
+    left: 150px;
     padding: 16px 12px;
   }
 }
@@ -8322,7 +8326,7 @@ body.saga-past-orbit .site-nav .nav-book {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
   object-position: center !important;
 }
 
@@ -9374,7 +9378,8 @@ body.saga-past-orbit .site-nav .nav-book {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #252b20;
   pointer-events: none;
 }
 .saga-page .safari-slide-shade {
@@ -10008,4 +10013,54 @@ body::-webkit-scrollbar-thumb {
   .saga-page .saga-local-welcome { min-height: 0 !important; }
   .saga-page .safari-experience-section { padding-block: clamp(42px, 6vh, 60px) !important; }
   .saga-page .saga-final-footer { padding-top: 30px !important; }
+}
+
+.menu-panel.has-preview::after {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.menu-panel .overlay-navigation button small .menu-option-preview {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: calc(100% + 12px);
+  display: block;
+  width: 300px;
+  height: 210px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  object-fit: contain;
+  opacity: 1;
+  transform: translate3d(-6px, -50%, 0) scale(.92);
+  mix-blend-mode: normal;
+  animation: menu-number-image-enter .5s cubic-bezier(.22, 1, .36, 1) both;
+  pointer-events: none;
+}
+
+@keyframes menu-number-image-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-6px, -50%, 0) scale(.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0) scale(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-panel .overlay-navigation button small .menu-option-preview {
+    right: calc(100% + 8px);
+    width: 150px;
+    height: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel .overlay-navigation button small .menu-option-preview {
+    animation: none;
+  }
 }
