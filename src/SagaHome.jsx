@@ -52,13 +52,15 @@ const driveImage = (id, width = 1600) =>
   `https://lh3.googleusercontent.com/d/${id}=w${width}`;
 
 const MENU_PREVIEW_IMAGES = [
-  "1MqyldwbLo3_Ce7INU5upE2tFNZv6x_E9",
-  "1hwalpDM39hmZcBqUjkD6Xk6JePZ1OLFW",
-  "1eii4SGbnoTbJ07B3YKeKCx0St4krL24C",
-  "1tbUNmvSRnHMHY_pCBR7wuSr3usgVAOCt",
-  "1gwi-s72My1LakAZB7h-qyX9U9KihuZuP",
-  "1XWr1dnXvUBnlHQzhLNTu9M20qpjD5h0Q",
-].map((id) => driveImage(id, 900));
+  "/assets/menu/menu-preview-05.png",
+  "/assets/menu/menu-preview-01.png",
+  "/assets/menu/menu-preview-02.png",
+  "/assets/menu/menu-preview-03.png",
+  "/assets/menu/menu-preview-04.png",
+  "/assets/menu/menu-preview-05.png",
+  "/assets/menu/menu-preview-06.png",
+  "/assets/menu/menu-preview-07.png",
+].map(publicAsset);
 
 const galleryImages = [
   driveImage("14V3pYDkKZ0ouWDh6FewHQRkze3eXsOEd", 1600),
@@ -1905,16 +1907,11 @@ export default function SagaHome() {
           >
             <small>
               01
-              {menuPreview === 0 && (
-                <img
-                  className="menu-option-preview"
-                  src={MENU_PREVIEW_IMAGES[0]}
-                  alt=""
-                  decoding="async"
-                />
-              )}
             </small>
-            The Story
+            {menuPreview === 0 && (
+              <img className="menu-option-preview" src={MENU_PREVIEW_IMAGES[0]} alt="" decoding="async" />
+            )}
+            <span className="menu-option-title">The Story</span>
           </button>
 
           <button
@@ -1926,16 +1923,11 @@ export default function SagaHome() {
           >
             <small>
               02
-              {menuPreview === 1 && (
-                <img
-                  className="menu-option-preview"
-                  src={MENU_PREVIEW_IMAGES[1]}
-                  alt=""
-                  decoding="async"
-                />
-              )}
             </small>
-            Curated Experiences
+            {menuPreview === 1 && (
+              <img className="menu-option-preview" src={MENU_PREVIEW_IMAGES[1]} alt="" decoding="async" />
+            )}
+            <span className="menu-option-title">Curated Experiences</span>
           </button>
 
           <button
@@ -1947,16 +1939,11 @@ export default function SagaHome() {
           >
             <small>
               03
-              {menuPreview === 2 && (
-                <img
-                  className="menu-option-preview"
-                  src={MENU_PREVIEW_IMAGES[2]}
-                  alt=""
-                  decoding="async"
-                />
-              )}
             </small>
-            Stay at SAGA
+            {menuPreview === 2 && (
+              <img className="menu-option-preview" src={MENU_PREVIEW_IMAGES[2]} alt="" decoding="async" />
+            )}
+            <span className="menu-option-title">Stay at SAGA</span>
           </button>
 
           <button
@@ -1968,16 +1955,11 @@ export default function SagaHome() {
           >
             <small>
               04
-              {menuPreview === 3 && (
-                <img
-                  className="menu-option-preview"
-                  src={MENU_PREVIEW_IMAGES[3]}
-                  alt=""
-                  decoding="async"
-                />
-              )}
             </small>
-            Gallery
+            {menuPreview === 3 && (
+              <img className="menu-option-preview" src={MENU_PREVIEW_IMAGES[3]} alt="" decoding="async" />
+            )}
+            <span className="menu-option-title">Gallery</span>
           </button>
 
           <button
@@ -1989,16 +1971,11 @@ export default function SagaHome() {
           >
             <small>
               05
-              {menuPreview === 4 && (
-                <img
-                  className="menu-option-preview"
-                  src={MENU_PREVIEW_IMAGES[4]}
-                  alt=""
-                  decoding="async"
-                />
-              )}
             </small>
-            The Local Welcome
+            {menuPreview === 4 && (
+              <img className="menu-option-preview" src={MENU_PREVIEW_IMAGES[4]} alt="" decoding="async" />
+            )}
+            <span className="menu-option-title">The Local Welcome</span>
           </button>
 
           <button
@@ -2010,16 +1987,11 @@ export default function SagaHome() {
           >
             <small>
               06
-              {menuPreview === 5 && (
-                <img
-                  className="menu-option-preview"
-                  src={MENU_PREVIEW_IMAGES[5]}
-                  alt=""
-                  decoding="async"
-                />
-              )}
             </small>
-            Safari Experience
+            {menuPreview === 5 && (
+              <img className="menu-option-preview" src={MENU_PREVIEW_IMAGES[5]} alt="" decoding="async" />
+            )}
+            <span className="menu-option-title">Safari Experience</span>
           </button>
 
           <button
@@ -2031,16 +2003,11 @@ export default function SagaHome() {
           >
             <small>
               07
-              {menuPreview === 6 && (
-                <img
-                  className="menu-option-preview"
-                  src={MENU_PREVIEW_IMAGES[3]}
-                  alt=""
-                  decoding="async"
-                />
-              )}
             </small>
-            Our Philosophy
+            {menuPreview === 6 && (
+              <img className="menu-option-preview" src={MENU_PREVIEW_IMAGES[6]} alt="" decoding="async" />
+            )}
+            <span className="menu-option-title">Our Philosophy</span>
           </button>
 
           <button
@@ -2052,16 +2019,11 @@ export default function SagaHome() {
           >
             <small>
               08
-              {menuPreview === 7 && (
-                <img
-                  className="menu-option-preview"
-                  src={MENU_PREVIEW_IMAGES[4]}
-                  alt=""
-                  decoding="async"
-                />
-              )}
             </small>
-            Blog
+            {menuPreview === 7 && (
+              <img className="menu-option-preview" src={MENU_PREVIEW_IMAGES[7]} alt="" decoding="async" />
+            )}
+            <span className="menu-option-title">Blog</span>
           </button>
         </nav>
 

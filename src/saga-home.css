@@ -10023,19 +10023,19 @@ body::-webkit-scrollbar-thumb {
   transition: opacity .25s ease;
 }
 
-.menu-panel .overlay-navigation button small .menu-option-preview {
+.menu-panel .overlay-navigation button .menu-option-preview {
   position: absolute;
   z-index: 4;
   top: 50%;
-  right: calc(100% + 12px);
+  right: calc(100% + 132px);
   display: block;
   width: 120px;
   height: 84px;
   border: 0;
-  border-radius: 0;
+  border-radius: 4px;
   box-shadow: none;
   background: transparent;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   opacity: 1;
   transform: translate3d(-6px, -50%, 0) scale(.92);
@@ -10056,15 +10056,49 @@ body::-webkit-scrollbar-thumb {
 }
 
 @media (max-width: 760px) {
-  .menu-panel .overlay-navigation button small .menu-option-preview {
-    right: calc(100% + 8px);
-    width: 78px;
-    height: 55px;
+  .menu-panel .overlay-navigation button small {
+    right: calc(100% + 12px) !important;
+  }
+
+  .menu-panel .overlay-navigation button .menu-option-preview {
+    right: calc(100% + 50px);
+    width: 56px;
+    height: 40px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu-panel .overlay-navigation button small .menu-option-preview {
+  .menu-panel .overlay-navigation button .menu-option-preview {
     animation: none;
+  }
+}
+
+.menu-panel .overlay-navigation button {
+  font-size: clamp(24px, 2.4vw, 36px) !important;
+  transition:
+    color .3s ease,
+    transform .48s cubic-bezier(.2, .8, .2, 1) !important;
+  will-change: transform;
+}
+
+.menu-panel .overlay-navigation {
+  left: 18% !important;
+  gap: 24px !important;
+}
+
+.menu-panel .overlay-navigation button:hover,
+.menu-panel .overlay-navigation button:focus-visible {
+  transform: scale(1.25) !important;
+  transform-origin: left center;
+}
+
+@media (max-width: 760px) {
+  .menu-panel .overlay-navigation {
+    left: 21% !important;
+    gap: 18px !important;
+  }
+
+  .menu-panel .overlay-navigation button {
+    font-size: clamp(20px, 5.5vw, 30px) !important;
   }
 }
