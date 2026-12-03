@@ -61,14 +61,14 @@ const MENU_PREVIEW_IMAGES = [
 ].map((id) => driveImage(id, 900));
 
 const galleryImages = [
-  MENU_PREVIEW_IMAGES[0],
-  MENU_PREVIEW_IMAGES[1],
-  MENU_PREVIEW_IMAGES[2],
-  MENU_PREVIEW_IMAGES[3],
-  MENU_PREVIEW_IMAGES[4],
-  MENU_PREVIEW_IMAGES[5],
-  MENU_PREVIEW_IMAGES[0],
-  MENU_PREVIEW_IMAGES[2],
+  driveImage("14V3pYDkKZ0ouWDh6FewHQRkze3eXsOEd", 1600),
+  driveImage("1ub7gicbO2xiRzmY36kG4lpF_CIwIvtWf", 1600),
+  driveImage("1q9ZV4HWXLSMv6zB_fefd9Q6KQg0wg1Y8", 1600),
+  driveImage("1rKm7frGRBakx9e9FYPdb9A68ds4-JUxM", 1600),
+  driveImage("1dT5IILIi8RrdIyhv7cPiPtG_cPVQiRSF", 1600),
+  driveImage("1QQmQOVxJO4QQlSBJh1JAsTebO115xols", 1600),
+  driveImage("13pZxWrFf7aL7HFZd8TQuDtOdLlhKfLRg", 1600),
+  driveImage("1AuyW7b0SNyXc63v3Srn6Z0ZKpD4rYwq0", 1600),
 ];
 
 const gallerySlides = Array.from({ length: Math.ceil(galleryImages.length / 2) }, (_, index) =>
@@ -76,20 +76,20 @@ const gallerySlides = Array.from({ length: Math.ceil(galleryImages.length / 2) }
 );
 
 const HOME_STAY_IMAGES = [
-  MENU_PREVIEW_IMAGES[2],
-  MENU_PREVIEW_IMAGES[0],
-  MENU_PREVIEW_IMAGES[4],
+  driveImage("1DuMUP3-VJJP0MunUxB98gFF2YN-LyNKe", 1600),
+  driveImage("1GzhB3tFOcU3AyTVne_n1SuhbQFL82N0L", 1600),
+  driveImage("1Sv9e7lF5eOdf0EqvWrtzKKatDYtMkfIP", 1600),
 ];
 
 const SAFARI_EXPERIENCE_IMAGES = [
-  MENU_PREVIEW_IMAGES[5],
-  MENU_PREVIEW_IMAGES[1],
-  MENU_PREVIEW_IMAGES[3],
-  MENU_PREVIEW_IMAGES[0],
-  MENU_PREVIEW_IMAGES[4],
-  MENU_PREVIEW_IMAGES[2],
-  MENU_PREVIEW_IMAGES[5],
-  MENU_PREVIEW_IMAGES[1],
+  driveImage("1oCVIMnCv02YL3EPbeshsh9QIm4lvhMiG", 1200),
+  driveImage("1nsrrJy36rxVlrJn1fkxJ0XgjBw61vhYi", 1200),
+  driveImage("1c5YqTwJY-sXCh8hmqoEzx2yZhAvWdTYP", 1200),
+  driveImage("1mJm0zKJBMlapm_nvukI8ZlI-6lqmgOR2", 1200),
+  driveImage("14EjtQjckMUmripH0RdzhKf17H8Am0NoW", 1200),
+  driveImage("1Gt2hZWwmjHBH8-EeR3PjuwE5HWcgbac8", 1200),
+  driveImage("1u1baHcfVZcxNCzkqwU0GI_j3w-2Plu1N", 1200),
+  driveImage("19twJpfBvqUtn_Pe7UyO53UyMvT-YiqfH", 1200),
   publicAsset("/assets/safari-experiences/DSC09850.webp"),
   publicAsset("/assets/safari-experiences/IMG_1491.webp"),
 ];
@@ -113,27 +113,27 @@ const EXPERIENCE_POSTERS = EXPERIENCE_VIDEO_ASSETS.map((video) =>
 const experiences = [
   {
     title: "Wilderness Drives",
-    image: MENU_PREVIEW_IMAGES[5],
+    image: MEDIA.leopard,
     text: "Explore Rajasthan’s granite hills and grasslands in search of its resident wildlife, guided through an immersive journey into the landscape.",
   },
   {
     title: "Temple Trail",
-    image: MENU_PREVIEW_IMAGES[0],
+    image: MEDIA.float4,
     text: "Discover ancient shrines and temples woven into Rajasthan’s granite hills where spirituality, landscape and local tradition continue to meet.",
   },
   {
     title: "Horse Riding",
-    image: MENU_PREVIEW_IMAGES[1],
+    image: MEDIA.float5,
     text: "Ride through open trails, rocky outcrops and the raw wilderness of Rajasthan from an entirely different perspective.",
   },
   {
     title: "Village Wander",
-    image: MENU_PREVIEW_IMAGES[4],
+    image: MEDIA.float2,
     text: "Meet the communities of Rajasthan and discover everyday life, traditions and stories shaped by generations of belonging.",
   },
   {
     title: "Walks & Hikes",
-    image: MENU_PREVIEW_IMAGES[3],
+    image: MEDIA.float3,
     text: "Move slowly through granite formations and open terrain on guided walks that reveal the quieter details of Rajasthan.",
   },
 ];
